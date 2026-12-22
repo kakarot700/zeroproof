@@ -155,7 +155,7 @@ test("docs cover launch requirements and keep the format vector unchanged", asyn
     "zeroproof verify receipt.json --pub key.json",
     "zeroproof show receipt.json",
     "uses: kakarot700/zeroproof@v0.1.0",
-    "https://zeroproof.pages.dev",
+    "https://zeroproof-1e4.pages.dev",
     "docs/SPEC.md",
     "docs/CI.md",
     "CHANGELOG.md",
@@ -327,7 +327,7 @@ test("the website has launch metadata, install commands and social assets", asyn
   const notFound = await readFile(path.join(siteDir, "404.html"), "utf8");
   const css = await readFile(path.join(siteDir, "styles.css"), "utf8");
   const allowedLink = (url) =>
-    url.startsWith("https://github.com/kakarot700/zeroproof") || url.startsWith("https://zeroproof.pages.dev");
+    url.startsWith("https://github.com/kakarot700/zeroproof") || url.startsWith("https://zeroproof-1e4.pages.dev");
 
   for (const [name, text] of [["index.html", html], ["404.html", notFound]]) {
     assert.doesNotMatch(text, /\bsrc\s*=\s*["']https?:\/\//i, name + " must not load external scripts or images");
@@ -341,18 +341,18 @@ test("the website has launch metadata, install commands and social assets", asyn
   assert.doesNotMatch(css, /@import|url\(\s*["']?https?:/i);
   assert.doesNotMatch(css, /fonts\.googleapis|cdn\./i);
 
-  assert.match(html, /<link rel="canonical" href="https:\/\/zeroproof\.pages\.dev\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/zeroproof-1e4\.pages\.dev\/">/);
   for (const tag of [
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="ZeroProof">',
     '<meta property="og:title" content="ZeroProof — A zero needs proof.">',
-    '<meta property="og:url" content="https://zeroproof.pages.dev/">',
-    '<meta property="og:image" content="https://zeroproof.pages.dev/og.png">',
+    '<meta property="og:url" content="https://zeroproof-1e4.pages.dev/">',
+    '<meta property="og:image" content="https://zeroproof-1e4.pages.dev/og.png">',
     '<meta property="og:image:type" content="image/png">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">',
-    '<meta name="twitter:image" content="https://zeroproof.pages.dev/og.png">',
+    '<meta name="twitter:image" content="https://zeroproof-1e4.pages.dev/og.png">',
     '<meta name="robots" content="index,follow">'
   ]) {
     assert.ok(html.includes(tag), "index.html is missing: " + tag);
@@ -372,7 +372,7 @@ test("the website has launch metadata, install commands and social assets", asyn
     "zeroproof verify receipt.json --pub key.json",
     "MIT License",
     'href="https://github.com/kakarot700/zeroproof"',
-    'href="https://zeroproof.pages.dev/"',
+    'href="https://zeroproof-1e4.pages.dev/"',
     'class="site-footer"',
     "Receipts prove the integrity of the record, not the honesty of the job."
   ]) {
@@ -404,10 +404,10 @@ test("the website has launch metadata, install commands and social assets", asyn
   const robots = await readFile(path.join(siteDir, "robots.txt"), "utf8");
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Allow: \/$/m);
-  assert.ok(robots.includes("Sitemap: https://zeroproof.pages.dev/sitemap.xml"));
+  assert.ok(robots.includes("Sitemap: https://zeroproof-1e4.pages.dev/sitemap.xml"));
 
   const sitemap = await readFile(path.join(siteDir, "sitemap.xml"), "utf8");
-  assert.ok(sitemap.includes("<loc>https://zeroproof.pages.dev/</loc>"));
+  assert.ok(sitemap.includes("<loc>https://zeroproof-1e4.pages.dev/</loc>"));
 
   const headers = await readFile(path.join(siteDir, "_headers"), "utf8");
   assert.equal(headers.includes("\t"), false);

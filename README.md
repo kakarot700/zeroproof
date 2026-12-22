@@ -2,7 +2,7 @@
 
 **A zero needs proof.** ZeroProof makes signed receipts that prove automated checks really ran and covered every expected check, so a zero from a complete run no longer looks the same as a zero from a broken one.
 
-[Live website](https://zeroproof.pages.dev) · [Spec](docs/SPEC.md) · [CI guide](docs/CI.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · MIT
+[Live website](https://zeroproof-1e4.pages.dev) · [Spec](docs/SPEC.md) · [CI guide](docs/CI.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · MIT
 
 - Version `0.1.0`, receipt format `zeroproof/0.1`
 - Node.js 24 or newer, ESM, zero npm dependencies
@@ -253,7 +253,7 @@ receipt upload.
 
 ## Demo receipts and website
 
-Open the live website at [https://zeroproof.pages.dev](https://zeroproof.pages.dev).
+Open the live website at [https://zeroproof-1e4.pages.dev](https://zeroproof-1e4.pages.dev).
 It is fully static, uses no external fonts or CDNs, and works offline from
 `site/index.html` or any static host.
 

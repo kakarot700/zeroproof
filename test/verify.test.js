@@ -501,7 +501,7 @@ test("the website is static, offline, and includes the demo public key", async (
     const url = match[1];
     assert.ok(
       url.startsWith("https://github.com/kakarot700/zeroproof") ||
-        url.startsWith("https://zeroproof.pages.dev"),
+        url.startsWith("https://zeroproof-1e4.pages.dev"),
       "unexpected external href: " + url
     );
   }

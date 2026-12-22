@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on Node.js 24
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run the test suite
+        run: npm test
+
+  action-smoke:
+    name: Composite action smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Make a small job
+        run: |
+          cat > "${RUNNER_TEMP}/ci-job.mjs" <<'EOF'
+          export default async function (recorder) {
+            recorder.expect("ci");
+            recorder.ok("ci", { count: 0, note: "CI smoke check" });
+          }
+          EOF
+      - name: Run ZeroProof without a key input
+        uses: ./
+        with:
+          job: ${{ runner.temp }}/ci-job.mjs
+          out: ${{ runner.temp }}/ci-receipt.json

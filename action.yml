@@ -1,0 +1,92 @@
+name: ZeroProof receipt
+description: Run a ZeroProof job, write a signed receipt, verify it, and fail when the receipt is incomplete.
+author: Kakarot
+
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  job:
+    description: Path to the ZeroProof job module (.mjs). Relative paths are from the workspace.
+    required: true
+  key:
+    description: Path to a ZeroProof key file. Optional: when omitted, the action makes a one-run key under RUNNER_TEMP.
+    required: false
+    default: ""
+  out:
+    description: Path for the signed receipt JSON.
+    required: false
+    default: zeroproof-receipt.json
+  prev:
+    description: Optional path to the previous receipt for the prev hash chain.
+    required: false
+    default: ""
+  pub:
+    description: Optional path to the trusted key file for pinned verification. Defaults to the key input (or the one-run key).
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Run the ZeroProof job and verify the receipt
+      shell: bash
+      env:
+        ZEROPROOF_ACTION_PATH: ${{ github.action_path }}
+        ZEROPROOF_JOB: ${{ inputs.job }}
+        ZEROPROOF_KEY: ${{ inputs.key }}
+        ZEROPROOF_OUT: ${{ inputs.out }}
+        ZEROPROOF_PREV: ${{ inputs.prev }}
+        ZEROPROOF_PUB: ${{ inputs.pub }}
+      run: |
+        set -euo pipefail
+        if [ -z "${ZEROPROOF_JOB}" ]; then
+          echo "::error::zeroproof: input 'job' is required"
+          exit 1
+        fi
+        if [ -z "${ZEROPROOF_OUT}" ]; then
+          echo "::error::zeroproof: input 'out' must not be empty"
+          exit 1
+        fi
+
+        CLI="${ZEROPROOF_ACTION_PATH}/bin/zeroproof.js"
+        node "${CLI}" --version
+
+        KEY="${ZEROPROOF_KEY}"
+        if [ -z "${KEY}" ]; then
+          KEY="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/zeroproof-ephemeral-key.json"
+          rm -f "${KEY}"
+          echo "::warning::zeroproof: no key input was given. Using a one-run key at ${KEY}; it cannot verify receipts in later runs."
+          node "${CLI}" keygen --out "${KEY}"
+        fi
+
+        run_args=(run "${ZEROPROOF_JOB}" --key "${KEY}" --out "${ZEROPROOF_OUT}")
+        verify_args=(verify "${ZEROPROOF_OUT}" --pub "${ZEROPROOF_PUB:-${KEY}}")
+        if [ -n "${ZEROPROOF_PREV}" ]; then
+          run_args+=(--prev "${ZEROPROOF_PREV}")
+          verify_args+=(--prev "${ZEROPROOF_PREV}")
+        fi
+
+        set +e
+        node "${CLI}" "${run_args[@]}"
+        run_code=$?
+        if [ "${run_code}" -ne 0 ] && [ "${run_code}" -ne 2 ]; then
+          set -e
+          exit "${run_code}"
+        fi
+
+        node "${CLI}" "${verify_args[@]}"
+        verify_code=$?
+        set -e
+
+        if [ "${run_code}" -ne 0 ] || [ "${verify_code}" -ne 0 ]; then
+          code="${verify_code}"
+          if [ "${code}" -eq 0 ]; then
+            code="${run_code}"
+          fi
+          echo "::error::zeroproof: the receipt is incomplete or failed verification (exit ${code})."
+          exit "${code}"
+        fi
+
+        echo "::notice::zeroproof: receipt is complete and verified: ${ZEROPROOF_OUT}"

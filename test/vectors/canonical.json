@@ -1,0 +1,23 @@
+{
+  "note": "Fixed cross-language canonical JSON test vector for ZeroProof receipt format v0.1.",
+  "input": {
+    "z": [
+      3,
+      {
+        "b": "é",
+        "a": true
+      },
+      null
+    ],
+    "a": "line\nbreak \"quoted\" \\ slash / tab\t ctl:\u0001",
+    "é": "café ☕ 😀",
+    "n": -42,
+    "empty": {},
+    "list": [
+      "☕",
+      "😀"
+    ]
+  },
+  "canonical": "{\"a\":\"line\\nbreak \\\"quoted\\\" \\\\ slash / tab\\t ctl:\\u0001\",\"empty\":{},\"list\":[\"☕\",\"😀\"],\"n\":-42,\"z\":[3,{\"a\":true,\"b\":\"é\"},null],\"é\":\"café ☕ 😀\"}",
+  "sha256": "d54a309ccfea7d09677be56db8ec3c8fc3a12160a905740f821c9517ee067a3e"
+}

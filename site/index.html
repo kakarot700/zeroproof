@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroProof — A zero needs proof.</title>
+  <meta name="description" content="ZeroProof makes signed receipts that prove automated checks really ran and covered every expected check. A zero from a complete run and a zero from a broken run no longer look the same.">
+  <meta name="theme-color" content="#101828">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://zeroproof.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZeroProof">
+  <meta property="og:title" content="ZeroProof — A zero needs proof.">
+  <meta property="og:description" content="Signed receipts that prove automated checks really ran and covered every expected check. A zero needs proof.">
+  <meta property="og:url" content="https://zeroproof.pages.dev/">
+  <meta property="og:image" content="https://zeroproof.pages.dev/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroProof — A zero needs proof. A signed receipt with two checks ok at zero and one failed check: incomplete.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZeroProof — A zero needs proof.">
+  <meta name="twitter:description" content="Signed receipts that prove automated checks really ran and covered every expected check.">
+  <meta name="twitter:image" content="https://zeroproof.pages.dev/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="zeroproof-core.js" defer></script>
+  <script src="demo-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ZeroProof home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" role="img">
+            <rect width="32" height="32" rx="8" fill="#101828"/>
+            <ellipse cx="16" cy="16" rx="7" ry="9.5" fill="none" stroke="#c8f169" stroke-width="3.2"/>
+            <circle cx="16" cy="16" r="2.4" fill="#c8f169"/>
+          </svg>
+        </span>
+        <span class="brand-text">ZeroProof</span>
+        <span class="brand-version">0.1</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#demo">Demo</a>
+        <a href="#verifier">Verifier</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#cli">CLI</a>
+        <a href="#spec">Spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div id="support-warning" class="warning-banner" role="alert" hidden>
+        <strong>This browser cannot run the verifier.</strong>
+        <span>It needs WebCrypto with Ed25519. Use a current version of Chrome, Edge, Firefox or Safari. The CLI still works.</span>
+      </div>
+    </div>
+
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Signed receipts for automated checks</p>
+          <h1>A zero<br>needs <span class="hero-accent">proof.</span></h1>
+          <ol class="problem-list" aria-label="The problem in three lines">
+            <li>A check that never ran can still show 0.</li>
+            <li>A timeout can look the same as an empty inbox.</li>
+            <li>ZeroProof signs what ran, so you can tell them apart.</li>
+          </ol>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Install and run</a>
+            <a class="btn btn-on-dark" href="#demo">See the live demo</a>
+            <a class="btn btn-on-dark" href="https://github.com/kakarot700/zeroproof" rel="noopener">GitHub</a>
+          </div>
+          <p class="hero-meta">v0.1.0 &middot; Node.js 24+ &middot; zero npm dependencies &middot; MIT</p>
+        </div>
+
+        <aside class="hero-art" aria-hidden="true">
+          <div class="mini-receipt">
+            <div class="mini-head">
+              <span>daily-mention-monitor</span>
+              <span class="mini-tag">signed</span>
+            </div>
+            <div class="mini-total">
+              <span class="mini-zero">0</span>
+              <div>
+                <strong>new mentions</strong>
+                <span>3 expected sources</span>
+              </div>
+            </div>
+            <ul class="mini-checks">
+              <li><span>news</span><span class="mini-pill mini-ok">ok &middot; 0</span></li>
+              <li><span>reddit</span><span class="mini-pill mini-ok">ok &middot; 0</span></li>
+              <li><span>mastodon</span><span class="mini-pill mini-bad">failed</span></li>
+            </ul>
+            <div class="mini-verdict">
+              <span class="mini-badge">Incomplete</span>
+              <span>0 new does not count.</span>
+            </div>
+          </div>
+          <div class="hero-stamp">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m8.6 12.1 2.3 2.3 4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ed25519 signed</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Live demo</p>
+          <h2>Two runs. The same zero. Different truth.</h2>
+          <p class="section-lede">Both receipts come from the same daily mention monitor. It expects three sources: <code>news</code>, <code>reddit</code> and <code>mastodon</code>. Pick a run and look at the checks. Your browser verifies each receipt with the demo public key.</p>
+        </div>
+
+        <div class="run-tabs" id="demo-tabs" role="group" aria-label="Choose a demo run">
+          <button class="run-tab" id="demo-tab-a" type="button" data-run="a" aria-pressed="true">
+            <span class="run-tab-label">Run A</span>
+            <span class="run-tab-sub">One source times out</span>
+          </button>
+          <button class="run-tab" id="demo-tab-b" type="button" data-run="b" aria-pressed="false">
+            <span class="run-tab-label">Run B</span>
+            <span class="run-tab-sub">All three sources answer</span>
+          </button>
+        </div>
+
+        <div class="demo-panel" id="demo-panel" aria-live="polite">
+          <noscript>
+            <p class="noscript-note">The live demo and the in-browser verifier need JavaScript. You can still run the CLI and read the receipt files in <code>examples/receipts/</code>.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="verifier">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">In-browser verifier</p>
+          <h2>Check any receipt yourself.</h2>
+          <p class="section-lede">Paste or upload a ZeroProof receipt. The signature, the expected checks and the <code>complete</code> flag are checked in this page with WebCrypto. Nothing is sent anywhere, and it works offline.</p>
+        </div>
+
+        <div class="verifier-grid">
+          <form class="card verifier-form" id="verify-form" novalidate>
+            <div class="field">
+              <div class="field-head">
+                <label for="receipt-input">Receipt JSON</label>
+                <div class="inline-actions">
+                  <label class="btn btn-small btn-file" for="receipt-file">Upload .json</label>
+                  <input class="visually-hidden" type="file" id="receipt-file" accept=".json,application/json">
+                  <button class="btn btn-small" type="button" id="load-demo-a">Load Run A</button>
+                  <button class="btn btn-small" type="button" id="load-demo-b">Load Run B</button>
+                </div>
+              </div>
+              <textarea id="receipt-input" name="receipt" rows="10" spellcheck="false" autocomplete="off" placeholder='Paste a receipt here, for example:&#10;{ "v": "zeroproof/0.1", ... }'></textarea>
+            </div>
+
+            <div class="field">
+              <label for="trusted-key">Trusted public key <span class="label-note">(base64, optional)</span></label>
+              <input type="text" id="trusted-key" name="trusted-key" spellcheck="false" autocomplete="off" autocapitalize="off" value="7onFWukaRWsTkpWV/EE89SuLw6tNc81YKJOIVCuBeaw=">
+              <div class="inline-actions key-actions">
+                <button class="btn btn-small" type="button" id="use-demo-key">Demo key</button>
+                <button class="btn btn-small" type="button" id="use-receipt-key">Receipt key</button>
+                <button class="btn btn-small" type="button" id="clear-key">Clear</button>
+              </div>
+              <p class="field-hint">This is filled with the demo public key. Leave it empty to check a receipt with the key inside it (self-signed). If you load or paste a receipt signed by another key, this field switches to that key and says so. Replace it with a key you trust to pin it.</p>
+            </div>
+
+            <details class="previous-box" id="previous-box">
+              <summary>Previous receipt <span>(only needed when <code>prev</code> is not null)</span></summary>
+              <label class="visually-hidden" for="previous-input">Previous receipt JSON</label>
+              <textarea id="previous-input" name="previous" rows="5" spellcheck="false" autocomplete="off" placeholder="Paste the previous receipt JSON to check the prev hash and signature."></textarea>
+            </details>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="verify-button">Verify receipt</button>
+              <span class="form-message" id="verify-message" role="status" aria-live="polite" hidden></span>
+            </div>
+          </form>
+
+          <div class="card result-card" id="verify-result" aria-live="polite">
+            <div class="result-empty">
+              <span class="result-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  <path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M12 8v4.5M12 15.6v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>No receipt checked yet</h3>
+              <p>Load a demo run or paste a receipt, then press <strong>Verify receipt</strong>. You will see COMPLETE or INCOMPLETE, whether the signature is valid, and any missing or failed checks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>Declare. Record. Sign.</h2>
+          <p class="section-lede">The job states what must run before it reports any result. ZeroProof turns those results into a small signed record.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number">1</span>
+            <h3>Declare every expected check</h3>
+            <p>The job lists all checks that must run before it reports anything. If a check is missing from the report, it counts as not checked.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">2</span>
+            <h3>Report each check once</h3>
+            <p>Each check is <code>ok</code>, <code>failed</code> or <code>skipped</code>. A check can carry a count, a short note and the SHA-256 hash of an evidence file.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">3</span>
+            <h3>Sign the receipt</h3>
+            <p>An Ed25519 signature covers the receipt. <code>complete</code> is true only when every expected check ran once and finished <code>ok</code>.</p>
+          </article>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>job.mjs</span>
+            <span>default export receives a recorder</span>
+          </div>
+          <pre><code>export default async function (recorder) {
+  recorder.expect("news", "reddit", "mastodon");
+
+  recorder.ok("news", {
+    count: 0,
+    note: "0 new mentions",
+    evidenceHash: await recorder.hashFile("news.json"),
+  });
+  recorder.ok("reddit", { count: 0 });
+  recorder.failed("mastodon", { note: "timeout after 10s" });
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="spec">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">The format</p>
+          <h2>The spec in 10 lines</h2>
+          <p class="section-lede">Receipt format <code>zeroproof/0.1</code>. The full version, with the fixed canonical JSON test vector, is in <code>docs/SPEC.md</code>.</p>
+        </div>
+
+        <ol class="spec-list">
+          <li><code>v</code> is <code>"zeroproof/0.1"</code>.</li>
+          <li><code>job</code>, <code>runId</code> and <code>createdAt</code> name the job, the run and its ISO 8601 time.</li>
+          <li><code>expected</code> is a non-empty list of the check ids that must run.</li>
+          <li><code>checks</code> holds one <code>{ id, status, count, note, evidenceHash }</code> per reported check.</li>
+          <li><code>status</code> is <code>"ok"</code>, <code>"failed"</code> or <code>"skipped"</code>. <code>count</code> is a non-negative integer or <code>null</code>.</li>
+          <li><code>note</code> is a string. <code>evidenceHash</code> is a lowercase SHA-256 hex string, or <code>null</code>.</li>
+          <li><code>complete</code> is true only when every expected id appears exactly once with status <code>"ok"</code>.</li>
+          <li><code>prev</code> is <code>null</code> for a first receipt, or the SHA-256 hex of the previous receipt with its signature removed.</li>
+          <li>Canonical JSON: keys sorted by code point at every level, no whitespace, UTF-8, non-ASCII kept as is, safe integers only.</li>
+          <li><code>signature</code> is base64 Ed25519 over the canonical bytes without the signature. <code>publicKey</code> is the 32-byte base64 key. Pin a trusted key to know who signed.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Install</p>
+          <h2>Use it from npm, npx or git.</h2>
+          <p class="section-lede">ZeroProof is one Node.js 24 package with zero npm dependencies. Add it to your project, run it with npx, or install the tagged release from GitHub today.</p>
+        </div>
+
+        <div class="cli-grid">
+          <div class="cli-card">
+            <h3>npm and npx</h3>
+            <pre><code><span class="c"># Add it to your project.</span>
+npm install zeroproof
+
+<span class="c"># Or run the CLI without adding it.</span>
+npx zeroproof@0.1.0 --help
+
+<span class="c"># Use the CLI from a project install.</span>
+npx zeroproof keygen --out key.json</code></pre>
+          </div>
+          <div class="cli-card">
+            <h3>From GitHub</h3>
+            <pre><code><span class="c"># Install the v0.1.0 tag (works today).</span>
+npm install github:kakarot700/zeroproof#v0.1.0
+
+<span class="c"># Or clone and run it directly.</span>
+git clone https://github.com/kakarot700/zeroproof.git
+cd zeroproof
+node bin/zeroproof.js --version</code></pre>
+          </div>
+        </div>
+        <p class="cli-note">v0.1.0 is tagged in the <a href="https://github.com/kakarot700/zeroproof">GitHub repository</a>. If <code>npm install zeroproof</code> says the package is not found, the npm listing is not live yet: use the GitHub install or clone. Requires Node.js 24 or newer. MIT licensed.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="cli">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">CLI quickstart</p>
+          <h2>One command to run. One command to check.</h2>
+          <p class="section-lede">ZeroProof is a Node.js 24 package with no npm dependencies. The same code is a library.</p>
+        </div>
+
+        <div class="cli-grid">
+          <div class="cli-card">
+            <h3>Make a key and run a job</h3>
+            <pre><code><span class="c"># Real key. Keep the file private.</span>
+zeroproof keygen --out key.json
+
+<span class="c"># Exit 0: complete. Exit 2: incomplete. Exit 1: error.</span>
+zeroproof run job.mjs --key key.json --out receipt.json
+
+<span class="c"># Link this receipt to the previous one.</span>
+zeroproof run job.mjs --key key.json --out receipt.json --prev receipt.json</code></pre>
+          </div>
+          <div class="cli-card">
+            <h3>Verify and inspect</h3>
+            <pre><code><span class="c"># Pin the key you trust. Exit 0 only if valid and complete.</span>
+zeroproof verify receipt.json --pub key.json
+
+<span class="c"># For a chained receipt, give the previous one too.</span>
+zeroproof verify receipt.json --pub key.json --prev previous.json
+
+<span class="c"># Short summary. This does not check the signature.</span>
+zeroproof show receipt.json</code></pre>
+          </div>
+        </div>
+        <p class="cli-note">Try the bundled sample: <code>node bin/zeroproof.js run examples/daily-mention-monitor.mjs --key examples/demo-key.json --out /tmp/receipt.json</code>. Add <code>ZEROPROOF_DEMO_FAIL=1</code> before the command to simulate the timeout in Run A. The demo key is for demos only.</p>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Limits</p>
+          <h2>What it does not prove</h2>
+        </div>
+        <div class="limits-grid">
+          <p class="limits-lead">ZeroProof proves the record is intact and the declared checks ran. It does not prove the job was honest.</p>
+          <ul class="limits-list">
+            <li><strong>A job can still lie.</strong> It can report a false count, or leave out a check that it should have declared. ZeroProof checks the record, not the code or the intent behind it.</li>
+            <li><strong>Evidence can still be wrong.</strong> <code>evidenceHash</code> ties a file to a check, but it does not make the file true. You still need to trust the job and the evidence.</li>
+            <li><strong>A signature needs a pinned key.</strong> Without a trusted public key, a valid signature only shows that the receipt is self-consistent. It does not show who made it.</li>
+            <li><strong>A chain needs its earlier receipts.</strong> Checking one <code>prev</code> link does not prove the full history. Verify the earlier receipts too.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">ZeroProof 0.1.0</span>
+        <span>MIT License. Demo keys are for demos only.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/kakarot700/zeroproof" rel="noopener">GitHub</a>
+        <a href="https://github.com/kakarot700/zeroproof/blob/main/docs/SPEC.md" rel="noopener">Spec</a>
+        <a href="https://github.com/kakarot700/zeroproof/blob/main/docs/CI.md" rel="noopener">GitHub Action</a>
+        <a href="https://github.com/kakarot700/zeroproof/blob/main/LICENSE" rel="noopener">MIT License</a>
+      </div>
+    </div>
+    <div class="container footer-note">
+      <span>Receipts prove the integrity of the record, not the honesty of the job.</span>
+      <span><a href="https://zeroproof.pages.dev/">zeroproof.pages.dev</a></span>
+    </div>
+  </footer>
+</body>
+</html>

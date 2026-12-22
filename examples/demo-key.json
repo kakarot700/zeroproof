@@ -1,0 +1,8 @@
+{
+  "type": "zeroproof-key/0.1",
+  "algorithm": "Ed25519",
+  "publicKey": "7onFWukaRWsTkpWV/EE89SuLw6tNc81YKJOIVCuBeaw=",
+  "privateKey": "MC4CAQAwBQYDK2VwBCIEIERhh1n4K6hxvhabu0zKIzbLV85HXSjQKScXc988qR4u",
+  "demo": true,
+  "warning": "DEMO KEY ONLY. This key is public and not secret. Do not use it to sign real receipts."
+}

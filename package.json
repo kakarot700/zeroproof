@@ -1,0 +1,58 @@
+{
+  "name": "zeroproof",
+  "version": "0.1.0",
+  "description": "Signed receipts that prove automated checks really ran and covered every expected check. A zero needs proof.",
+  "keywords": [
+    "zeroproof",
+    "receipt",
+    "receipts",
+    "ed25519",
+    "signature",
+    "verification",
+    "monitoring",
+    "cron",
+    "health-check",
+    "ci",
+    "cli",
+    "audit",
+    "sre",
+    "nodejs",
+    "zero-dependency"
+  ],
+  "author": "Kakarot <sy3089682@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/kakarot700/zeroproof#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kakarot700/zeroproof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kakarot700/zeroproof/issues",
+    "email": "sy3089682@gmail.com"
+  },
+  "bin": {
+    "zeroproof": "bin/zeroproof.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "sync:core": "node scripts/sync-core.mjs",
+    "demo:build": "node scripts/build-demo.mjs",
+    "demo:site": "node scripts/serve-site.mjs",
+    "prepublishOnly": "npm test"
+  }
+}

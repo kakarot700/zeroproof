@@ -11,7 +11,7 @@ inputs:
     description: Path to the ZeroProof job module (.mjs). Relative paths are from the workspace.
     required: true
   key:
-    description: Path to a ZeroProof key file. Optional: when omitted, the action makes a one-run key under RUNNER_TEMP.
+    description: "Path to a ZeroProof key file. Optional: when omitted, the action makes a one-run key under RUNNER_TEMP."
     required: false
     default: ""
   out:
